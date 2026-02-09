@@ -1,19 +1,35 @@
 #!/bin/bash
 # Run Streamlit Batch Processor
 
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
+
+VENV_DIR="$SCRIPT_DIR/venv"
+
 echo "🚀 Starting Streamlit Batch Processor..."
 echo ""
 
-# Check if virtual environment exists
-if [ -d "venv" ]; then
-    echo "✅ Activating virtual environment..."
-    source venv/bin/activate
+# Create virtual environment if it doesn't exist
+if [ ! -d "$VENV_DIR" ]; then
+    echo "📦 Creating virtual environment..."
+    python3 -m venv "$VENV_DIR"
+    echo "✅ Virtual environment created."
+    echo ""
 fi
 
-# Check if requirements are installed
-if ! python -c "import streamlit" 2>/dev/null; then
+# Activate virtual environment
+echo "✅ Activating virtual environment..."
+source "$VENV_DIR/bin/activate"
+
+# Install/upgrade requirements if needed
+if ! python3 -c "import streamlit" 2>/dev/null; then
     echo "📦 Installing requirements..."
+    pip install --upgrade pip
     pip install -r requirements_streamlit.txt
+    echo ""
+    echo "✅ Requirements installed."
 fi
 
 echo ""
@@ -24,4 +40,3 @@ echo ""
 
 # Run Streamlit
 streamlit run streamlit_batch_processor.py
-
