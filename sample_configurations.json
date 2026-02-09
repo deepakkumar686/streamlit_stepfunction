@@ -1,0 +1,77 @@
+{
+  "description": "Sample configuration for Step Functions execution",
+  "examples": [
+    {
+      "name": "Worked Examples Regeneration",
+      "config": {
+        "update_type": "fields_regeneration",
+        "content_type_id": "537c4e51-2603-11f0-85fd-0eb28d3c3f3f",
+        "dry_run": true,
+        "generator_name": "Math - WorkedExamples - Generator",
+        "batch_size": 5,
+        "target_fields": ["worked_example"]
+      }
+    },
+    {
+      "name": "Full Content Regeneration",
+      "config": {
+        "update_type": "full_regeneration",
+        "content_type_id": "537c4e51-2603-11f0-85fd-0eb28d3c3f3f",
+        "dry_run": true,
+        "generator_name": "Math - MCQ - Generator",
+        "batch_size": 3,
+        "target_fields": []
+      }
+    },
+    {
+      "name": "Content Validation",
+      "config": {
+        "update_type": "validation",
+        "content_type_id": "537c4e51-2603-11f0-85fd-0eb28d3c3f3f",
+        "dry_run": false,
+        "generator_name": "DuplicatesValidator-Test Copy",
+        "batch_size": 10,
+        "target_fields": []
+      }
+    },
+    {
+      "name": "Multiple Fields Regeneration",
+      "config": {
+        "update_type": "fields_regeneration",
+        "content_type_id": "537c4e51-2603-11f0-85fd-0eb28d3c3f3f",
+        "dry_run": true,
+        "generator_name": "Math - Question - Generator",
+        "batch_size": 5,
+        "target_fields": ["hint", "explanation", "solution_steps"]
+      }
+    }
+  ],
+  "common_generators": [
+    "Math - WorkedExamples - Generator",
+    "Math - MCQ - Generator",
+    "Math - Question - Generator",
+    "Science - Question - Generator",
+    "DuplicatesValidator-Test Copy"
+  ],
+  "common_update_types": [
+    "fields_regeneration",
+    "full_regeneration",
+    "validation"
+  ],
+  "common_target_fields": [
+    "worked_example",
+    "hint",
+    "explanation",
+    "solution_steps",
+    "answer",
+    "options"
+  ],
+  "notes": [
+    "Always enable dry_run when testing new configurations",
+    "Batch size of 5-10 is recommended for optimal performance",
+    "Use fields_regeneration when you only need to update specific fields",
+    "Use full_regeneration when the entire content needs to be regenerated",
+    "Check AWS CloudWatch logs for detailed execution information"
+  ]
+}
+

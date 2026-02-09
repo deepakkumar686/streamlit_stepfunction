@@ -1,0 +1,108 @@
+Query 1:
+
+SELECT
+    t2.id AS generated_content_id,
+    t3.content_type_id,
+    t4.external_id AS content_type_name,
+    COALESCE(t1.attribute_value, 'unknown') AS difficulty,
+    t2.standard_id,
+    t5.external_id AS standards_external_id,
+    t2.created_on,
+    t2.status
+FROM
+    content_gen_generated_content AS t2
+JOIN
+    content_gen_content_generator_configs AS t3
+    ON t2.content_generator_config_id = t3.id
+JOIN
+    content_gen_content_types AS t4
+    ON t3.content_type_id = t4.id
+JOIN
+    standards AS t5
+    ON t2.standard_id = t5.id
+LEFT JOIN
+    content_gen_generated_content_attributes AS t1
+    ON t1.generated_content_id = t2.id AND t1.attribute_name = 'difficulty'
+WHERE
+    t2.standard_id IN (
+        SELECT id FROM standards WHERE (external_id = :val OR name = :val)
+    )
+    AND t2.status = 'active'
+ORDER BY
+    t4.external_id, t1.attribute_value, t2.created_on DESC
+
+
+
+
+Query 2:
+
+SELECT
+    t2.standard_id,
+    t5.external_id AS standards_external_id,
+    t4.external_id AS content_type,
+    COUNT(CASE WHEN t1.attribute_value = 'easy' THEN 1 END) AS Easy,
+    COUNT(CASE WHEN t1.attribute_value = 'medium' THEN 1 END) AS Medium,
+    COUNT(CASE WHEN t1.attribute_value = 'hard' THEN 1 END) AS Hard
+FROM
+    content_gen_generated_content_attributes AS t1
+JOIN
+    content_gen_generated_content AS t2
+    ON t1.generated_content_id = t2.id
+JOIN
+    content_gen_content_generator_configs AS t3
+    ON t2.content_generator_config_id = t3.id
+JOIN
+    content_gen_content_types AS t4
+    ON t3.content_type_id = t4.id
+JOIN
+    standards AS t5
+    ON t2.standard_id = t5.id
+WHERE
+    t2.standard_id IN (
+        SELECT id FROM standards WHERE (external_id = :val OR name = :val)
+    )
+    AND t2.status = 'active'
+    AND t1.attribute_name = 'difficulty'
+    AND t1.attribute_value IN ('easy', 'medium', 'hard')
+GROUP BY
+    t2.standard_id,
+    t5.external_id,
+    t4.external_id
+ORDER BY
+    t2.standard_id,
+    content_type
+
+
+
+
+Query 3:
+
+SELECT
+    t2.id AS generated_content_id,
+    t3.content_type_id,
+    t4.external_id AS content_type_name,
+    COALESCE(t1.attribute_value, 'unknown') AS difficulty,
+    t2.standard_id,
+    t2.created_on,
+    t2.content,
+    t2.status,
+    t5.external_id AS standards_external_id
+FROM
+    content_gen_generated_content AS t2
+JOIN
+    content_gen_content_generator_configs AS t3
+    ON t2.content_generator_config_id = t3.id
+JOIN
+    content_gen_content_types AS t4
+    ON t3.content_type_id = t4.id
+LEFT JOIN
+    content_gen_generated_content_attributes AS t1
+    ON t1.generated_content_id = t2.id AND t1.attribute_name = 'difficulty'
+LEFT JOIN
+    standards AS t5
+    ON t2.standard_id = t5.id
+WHERE
+    t2.id IN (:id_0, :id_1, :id_2, ...)  -- Dynamic placeholders
+    AND t2.status = 'active'
+ORDER BY
+    t4.external_id, t2.created_on

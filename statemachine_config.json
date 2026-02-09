@@ -1,0 +1,12 @@
+{
+  "generator_name": "Math - WorkedExamples - Generator@cdot",
+  "content_type_id": "537c4e51-2603-11f0-85fd-0eb28d3c3f3f",
+  "update_type": "fields_regeneration",
+  "dry_run": false,
+  "max_workers": 2,
+  "batch_size": 5,
+  "target_fields": [
+    "worked_example"
+  ]
+}
+
